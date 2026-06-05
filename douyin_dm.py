@@ -53,12 +53,13 @@ def create_callback(output_path: str = "dm.txt"):
         nick = data.get("nick_name", "未知用户")
         content = data.get("content", "")
         line = f"{nick}：{content}"
-        print(line)
         try:
             with open(output_path, "w", encoding="utf-8") as f:
                 f.write(line)
         except Exception as e:
             print(f"写入文件失败: {e}")
+        else:
+            print(line)
     return on_chat
 
 
@@ -82,6 +83,7 @@ def main():
             break
         except OSError as e:
             print(f"连接错误: {e}")
+            fetcher.stop()
         except Exception as e:
             # Unexpected error — don't silently swallow
             print(f"未预期的错误: {e}")
